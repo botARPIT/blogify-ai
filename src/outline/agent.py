@@ -1,3 +1,11 @@
+# Importing basic libraries
+
+from google.adk.agents import Agent, SequentialAgent, LoopAgent
+from google.adk.models.google_llm import Gemini
+from google.adk.tools import google_search, AgentTool, set_model_response_tool
+from src.config.retry_config import retry_config
+from src.outline.schema import OutlineSchema
+
 # Creates outline for the blog, based on the user input
 outline_agent = Agent(
     name="outline_agent",
@@ -21,6 +29,6 @@ outline_agent = Agent(
     Do not include any extra fields.
     Do not include prose outside JSON.
     """.strip(),
-    output_schema = schemas.OutlineSchema,
+    output_schema = OutlineSchema,
     output_key="blog_outline"
 )

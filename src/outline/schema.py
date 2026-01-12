@@ -46,7 +46,7 @@ class OutlineSchema(BaseModel):
             )
         
         
-        ids = [section.id for section in self.section]
+        ids = [section.id for section in self.sections]
         if len(ids) != len(set(ids)):
             raise ValueError("Each section.id must be unique")    
         return self
